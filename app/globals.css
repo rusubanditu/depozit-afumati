@@ -1,0 +1,394 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════════════
+   IDENTITY TOKENS
+   Black ground, white type, yellow as the single accent.
+   Yellow marks action and emphasis only: never a pattern, never a stripe.
+   ═══════════════════════════════════════════════════════════════════ */
+:root {
+  --asphalt: #0b0b0a;
+  --asphalt-2: #141413;
+  --asphalt-3: #1f1f1d;
+  --paper: #f2f0eb;
+  --steel: #77746d;
+  --steel-light: #a19d94;
+  --signal: #ffbe0b;
+  --signal-deep: #e5a600;
+  --oxide: #e0603a;
+
+  --bg: var(--asphalt);
+  --fg: var(--paper);
+  --muted: var(--steel-light);
+  --line: color-mix(in oklab, var(--paper) 11%, transparent);
+  --line-strong: color-mix(in oklab, var(--paper) 26%, transparent);
+
+  --header-h: 64px;
+  --gutter: clamp(20px, 4vw, 56px);
+  --section-y: clamp(96px, 11vw, 168px);
+  --ease-set: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-slide: cubic-bezier(0.65, 0, 0.35, 1);
+
+  color-scheme: dark;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --header-h: 76px;
+  }
+}
+
+@theme inline {
+  --color-asphalt: var(--asphalt);
+  --color-asphalt-2: var(--asphalt-2);
+  --color-asphalt-3: var(--asphalt-3);
+  --color-paper: var(--paper);
+  --color-steel: var(--steel);
+  --color-steel-light: var(--steel-light);
+  --color-signal: var(--signal);
+  --color-signal-deep: var(--signal-deep);
+  --color-oxide: var(--oxide);
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --ease-set: var(--ease-set);
+  --ease-slide: var(--ease-slide);
+  --radius-*: initial;
+}
+
+/* ═══════════════ Base ═══════════════ */
+html {
+  background: var(--asphalt);
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+::selection {
+  background: var(--signal);
+  color: var(--asphalt);
+}
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+}
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+button {
+  cursor: pointer;
+}
+
+/* reveal targets hidden before first paint only when JS motion boots (see layout) */
+.js-motion [data-split],
+.js-motion [data-fade],
+.js-motion [data-build] > * {
+  visibility: hidden;
+}
+/* masks need head- and footroom for Romanian marks: Ă Â Î above, Ș Ț below */
+.split-line {
+  padding-block: 0.1em 0.08em;
+  margin-block: -0.1em -0.08em;
+}
+
+/* ═══════════════ Type ═══════════════
+   Swiss: one sans family, a clear scale, tight headings, generous whitespace.
+   Mono only for small index labels. */
+@utility type-display {
+  font-weight: 700;
+  font-variation-settings: "wdth" 88;
+  font-size: clamp(2.5rem, 0.6rem + 5.2vw, 6.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+}
+@utility type-h2 {
+  font-weight: 700;
+  font-variation-settings: "wdth" 90;
+  font-size: clamp(2rem, 1.2rem + 3vw, 4.25rem);
+  line-height: 1;
+  letter-spacing: -0.022em;
+  text-transform: uppercase;
+}
+@utility type-h3 {
+  font-weight: 650;
+  font-size: clamp(1.2rem, 1rem + 0.6vw, 1.6rem);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+@utility type-lead {
+  font-weight: 400;
+  font-size: clamp(1.125rem, 1rem + 0.45vw, 1.4rem);
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+@utility type-label {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.75rem;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+@utility type-small {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ═══════════════ Layout ═══════════════ */
+@utility container-x {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+@utility section-y {
+  padding-block: var(--section-y);
+}
+
+/* ═══════════════ Buttons ═══════════════ */
+.btn {
+  --btn-bg: var(--signal);
+  --btn-fg: var(--asphalt);
+  --btn-hover-bg: var(--paper);
+  --btn-hover-fg: var(--asphalt);
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: stretch;
+  min-height: 3.25rem;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  overflow: hidden;
+  transition: color 0.35s var(--ease-slide);
+}
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--btn-hover-bg);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s var(--ease-slide);
+}
+.btn:hover::before,
+.btn:focus-visible::before {
+  transform: scaleX(1);
+}
+.btn:hover,
+.btn:focus-visible {
+  color: var(--btn-hover-fg);
+}
+.btn-label {
+  display: flex;
+  align-items: center;
+  padding-inline: 1.4rem;
+  flex: 1;
+  justify-content: center;
+}
+.btn-arrow {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  border-left: 1px solid color-mix(in oklab, currentColor 25%, transparent);
+}
+.btn-arrow svg {
+  transition: transform 0.45s var(--ease-set);
+}
+.btn:hover .btn-arrow svg {
+  transform: translateX(3px);
+}
+.btn-ghost {
+  --btn-bg: transparent;
+  --btn-fg: var(--fg);
+  --btn-hover-bg: var(--fg);
+  --btn-hover-fg: var(--bg);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+.btn-sm {
+  min-height: 2.75rem;
+  font-size: 0.8125rem;
+}
+.btn-sm .btn-label {
+  padding-inline: 1rem;
+}
+.btn-sm .btn-arrow {
+  width: 2.75rem;
+}
+
+/* underlined text link */
+.link-line {
+  background: linear-gradient(currentColor, currentColor) left bottom / 100% 1px no-repeat;
+  padding-bottom: 2px;
+  transition: background-size 0.45s var(--ease-slide);
+}
+.link-line:hover {
+  background-size: 0% 1px;
+  background-position: right bottom;
+}
+
+/* form field: underline only, label in mono */
+.field {
+  display: grid;
+  gap: 0.4rem;
+}
+.field input,
+.field textarea,
+.field select {
+  width: 100%;
+  min-height: 3.25rem;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line-strong);
+  padding: 0.5rem 0;
+  font-size: 1.0625rem;
+  color: var(--fg);
+  border-radius: 0;
+  transition: border-color 0.25s;
+}
+.field select option {
+  background: var(--asphalt-2);
+  color: var(--fg);
+}
+.field textarea {
+  min-height: 6.5rem;
+  resize: vertical;
+}
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+  outline: none;
+  border-bottom-color: var(--signal);
+  box-shadow: 0 1px 0 var(--signal);
+}
+.field input::placeholder,
+.field textarea::placeholder {
+  color: color-mix(in oklab, var(--fg) 32%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ═══════════════ Shop additions ═══════════════ */
+.btn-wa {
+  --btn-bg: #25d366;
+  --btn-fg: #06160c;
+  --btn-hover-bg: var(--paper);
+  --btn-hover-fg: var(--asphalt);
+}
+.btn:disabled {
+  --btn-bg: var(--asphalt-3);
+  --btn-fg: var(--steel-light);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  pointer-events: none;
+}
+/* option chips: square, outline; selected = yellow */
+.chip {
+  min-height: 2.75rem;
+  padding-inline: 0.9rem;
+  border: 1px solid var(--line-strong);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+.chip:hover {
+  border-color: var(--paper);
+}
+.chip[aria-pressed="true"],
+.chip[aria-checked="true"] {
+  background: var(--signal);
+  border-color: var(--signal);
+  color: var(--asphalt);
+}
+.qty {
+  display: inline-grid;
+  grid-template-columns: 2.75rem minmax(3.5rem, 5rem) 2.75rem;
+  border: 1px solid var(--line-strong);
+  min-height: 2.75rem;
+}
+.qty button {
+  display: grid;
+  place-items: center;
+}
+.qty button:hover:not(:disabled) {
+  background: var(--asphalt-3);
+}
+.qty button:disabled {
+  color: var(--steel);
+  cursor: default;
+}
+.qty[data-invalid] {
+  border-color: var(--oxide);
+}
+.qty input {
+  width: 100%;
+  text-align: center;
+  background: transparent;
+  border-inline: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  -moz-appearance: textfield;
+}
+.qty input::-webkit-inner-spin-button,
+.qty input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+}
+.qty input:focus {
+  outline: none;
+  background: var(--asphalt-3);
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

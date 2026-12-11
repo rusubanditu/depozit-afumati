@@ -1,0 +1,42 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "afumati-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "--",
+        "-p",
+        "3017"
+      ],
+      "port": 3017
+    },
+    {
+      "name": "afumati-static",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "3019",
+        "-d",
+        "out"
+      ],
+      "port": 3019
+    },
+    {
+      "name": "afumati-static-alt",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "3021",
+        "-d",
+        "out"
+      ],
+      "port": 3021,
+      "autoPort": false
+    }
+  ]
+}
