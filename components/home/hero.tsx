@@ -1,92 +1,136 @@
 "use client";
 
-import { useRef } from "react";
-import { gsap, SplitText, useGSAP } from "@/lib/gsap";
-import { MOTION_OK, REDUCED } from "@/lib/motion";
-import { Btn } from "@/components/ui/button";
-import { Placeholder } from "@/components/ui/placeholder";
-import { Phone } from "@/components/ui/icons";
-import { site } from "@/content/site";
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight } from "@/components/ui/icons";
+import { cn } from "@/lib/utils";
 
-const meta = [
-  ["Depozit", "Afumați, DN2 · ieșirea din București"],
-  ["Sortiment", "Cherestea, grinzi, OSB, materiale"],
-  ["Cerere", "Listă cu dimensiuni, trimisă pe WhatsApp"],
-  ["Livrare", "Pe șantier, Ilfov și București"],
-] as const;
+type Slide = { img: string; alt: string; kicker: string; title: string; body: string; cta: { href: string; label: string } };
 
-/** Hero: one statement, one sentence, two actions. Photo on the right half on desktop, dimmed behind the text on phones. */
+const slides: Slide[] = [
+  {
+    img: "/images/hero/hero-depozit.jpg",
+    alt: "Curtea depozitului din Afumați, cu stive de cherestea",
+    kicker: "Depozit Afumați · DN2",
+    title: "Lemn pentru construit, din stoc",
+    body: "Cherestea, grinzi, lăteți, OSB și materiale de șantier. Alegeți dimensiunile, trimiteți lista pe WhatsApp.",
+    cta: { href: "/produse", label: "Vezi produsele" },
+  },
+  {
+    img: "/images/produse/grinzi.jpg",
+    alt: "Grinzi de rășinoase stivuite",
+    kicker: "Pachete calculate",
+    title: "Acoperiș, planșeu, terasă, gard",
+    body: "Introduceți suprafața sau lungimea: calculăm lista de lemn, o ajustați și o trimiteți.",
+    cta: { href: "/pachete", label: "Calculează necesarul" },
+  },
+  {
+    img: "/images/firme/teren-aerian.jpg",
+    alt: "Vedere aeriană a terenului depozitului",
+    kicker: "Pentru firme",
+    title: "Depozitare, transbordare, stoc rezervat",
+    body: "Teren în aer liber la poarta Bucureștiului, pentru marfa și utilajele dumneavoastră.",
+    cta: { href: "/firme", label: "Servicii pentru firme" },
+  },
+  {
+    img: "/images/produse/osb-3.jpg",
+    alt: "Plăci OSB stivuite",
+    kicker: "Livrare pe șantier",
+    title: "Cu mașinile noastre, în Ilfov și București",
+    body: "Cu cât comanda e mai mare, cu atât transportul costă mai puțin.",
+    cta: { href: "/livrare", label: "Detalii livrare" },
+  },
+];
+
+/** Promo slider: swipeable banners with dots, auto-advance every 6 s, paused while hovered or focused. */
 export function Hero() {
-  const ref = useRef<HTMLElement>(null);
+  const track = useRef<HTMLDivElement>(null);
+  const [i, setI] = useState(0);
+  const [paused, setPaused] = useState(false);
 
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add(MOTION_OK, () => {
-        const split = SplitText.create("[data-hero-title]", { type: "lines", mask: "lines", linesClass: "split-line" });
-        gsap.set("[data-hero-title]", { visibility: "visible" });
-        const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
-        tl.from(split.lines, { yPercent: 110, duration: 1.1, stagger: 0.09, ease: "expo.out" }, 0.2)
-          .to("[data-hero-img] [data-slat]", { scaleY: 0, duration: 0.8, stagger: 0.06, ease: "power3.inOut" }, 0.3)
-          .fromTo("[data-hero-img] [data-shutter-inner]", { scale: 1.1 }, { scale: 1, duration: 1.8 }, 0.3)
-          .fromTo("[data-hero-copy] > *", { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.08 }, 0.8)
-          .from("[data-hero-rule]", { scaleX: 0, transformOrigin: "left", duration: 1.1, ease: "power3.inOut" }, 0.9)
-          .fromTo("[data-hero-meta] > *", { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.05 }, 1.05);
-        return () => split.revert();
-      });
-      mm.add(REDUCED, () => {
-        gsap.set("[data-hero-title], [data-hero-copy] > *, [data-hero-meta] > *", { visibility: "visible", autoAlpha: 1 });
-      });
-    },
-    { scope: ref },
-  );
+  // which slide is in view
+  useEffect(() => {
+    const el = track.current;
+    if (!el) return;
+    const on = () => setI(Math.round(el.scrollLeft / el.clientWidth));
+    el.addEventListener("scroll", on, { passive: true });
+    return () => el.removeEventListener("scroll", on);
+  }, []);
+
+  const go = (n: number) => {
+    const el = track.current;
+    if (!el) return;
+    const k = (n + slides.length) % slides.length;
+    el.scrollTo({ left: k * el.clientWidth, behavior: "smooth" });
+  };
+
+  useEffect(() => {
+    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setInterval(() => go(i + 1), 6000);
+    return () => clearInterval(t);
+  }, [i, paused]);
 
   return (
-    <section ref={ref} aria-labelledby="hero-title" className="relative isolate flex min-h-svh flex-col overflow-hidden pt-[var(--header-h)]">
-      <div className="absolute inset-0 -z-10 lg:top-[var(--header-h)] lg:left-auto lg:w-[44%]">
-        <Placeholder
-          data-hero-img
-          shot="Curtea depozitului: stive de cherestea și grinzi pe paleți, stivuitor, cer deschis, lumină de dimineață"
-          src="/images/hero/hero-depozit.jpg"
-          alt="Depozitul de cherestea din Afumați"
-          priority
-          code="IMG-H01"
-          ratio="auto"
-          className="h-full w-full opacity-30 lg:opacity-100 [&_figcaption]:hidden lg:[&_figcaption]:flex"
-        />
-        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-asphalt via-asphalt/40 to-transparent lg:via-transparent" />
-      </div>
-
-      <div className="container-x flex flex-1 flex-col justify-end pt-16 pb-8 lg:pb-12">
-        <div className="lg:max-w-[56%] lg:pr-10">
-          <h1 id="hero-title" data-hero-title className="type-display [.js-motion_&]:invisible">
-            Lemn pentru construit. <span className="text-signal">Lângă București.</span>
-          </h1>
-
-          <div data-hero-copy className="mt-8 grid gap-8 lg:mt-10">
-            <p className="type-lead max-w-[44ch] text-paper/80">
-              Cherestea, grinzi, lăteți, OSB și materiale de șantier, din stoc în Afumați. Alegeți dimensiunile și cantitățile, trimiteți lista pe WhatsApp și
-              revenim cu prețul și ora de livrare.
-            </p>
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <Btn href="/produse">Fă-ți lista</Btn>
-              <Btn href={site.phone.href} variant="ghost" icon={<Phone />}>
-                Sună: {site.phone.label}
-              </Btn>
+    <section
+      aria-roledescription="carusel"
+      aria-label="Noutăți și oferte"
+      className="relative overflow-hidden rounded-[var(--radius)] bg-brand-deep shadow-card"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocusCapture={() => setPaused(true)}
+      onBlurCapture={() => setPaused(false)}
+    >
+      <div ref={track} className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto">
+        {slides.map((s, k) => (
+          <div
+            key={s.title}
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`${k + 1} din ${slides.length}`}
+            className="relative flex aspect-square w-full shrink-0 snap-start snap-always sm:aspect-[16/8] lg:aspect-[16/5.6]"
+          >
+            <Image src={s.img} alt={s.alt} fill priority={k === 0} sizes="(min-width: 1440px) 1380px, 100vw" className="object-cover" />
+            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-brand-deep via-brand-deep/55 to-transparent sm:bg-gradient-to-r sm:via-brand-deep/70" />
+            <div className="relative mt-auto grid max-w-xl gap-3 p-5 pb-12 text-white sm:my-auto sm:p-10 lg:p-14">
+              <span className="w-fit rounded bg-cta px-2 py-1 text-[0.7rem] font-bold tracking-wide uppercase">{s.kicker}</span>
+              {k === 0 ? <h1 className="type-display">{s.title}</h1> : <p className="type-display">{s.title}</p>}
+              <p className="text-[0.95rem] text-white/85 sm:text-base">{s.body}</p>
+              <Link href={s.cta.href} tabIndex={k === i ? 0 : -1} className="btn mt-1 w-fit">
+                {s.cta.label}
+                <ChevronRight className="size-4" />
+              </Link>
             </div>
           </div>
-        </div>
-
-        <div data-hero-rule className="mt-14 h-px bg-line-strong lg:mt-20" />
-        <dl data-hero-meta className="grid grid-cols-2 gap-x-6 gap-y-5 pt-5 lg:grid-cols-4">
-          {meta.map(([k, v]) => (
-            <div key={k} className="grid gap-1">
-              <dt className="type-label text-[0.6875rem] text-muted">{k}</dt>
-              <dd className="text-sm font-medium sm:text-base">{v}</dd>
-            </div>
-          ))}
-        </dl>
+        ))}
       </div>
+
+      <div className="absolute inset-x-0 bottom-4 flex justify-center gap-2 sm:bottom-5">
+        {slides.map((s, k) => (
+          <button
+            key={s.title}
+            type="button"
+            aria-label={`Slide ${k + 1}`}
+            aria-current={k === i}
+            onClick={() => go(k)}
+            className={cn("h-1.5 rounded-full transition-all", k === i ? "w-8 bg-cta" : "w-4 bg-white/50 hover:bg-white/80")}
+          />
+        ))}
+      </div>
+      {(["prev", "next"] as const).map((d) => (
+        <button
+          key={d}
+          type="button"
+          aria-label={d === "prev" ? "Slide anterior" : "Slide următor"}
+          onClick={() => go(d === "prev" ? i - 1 : i + 1)}
+          className={cn(
+            "absolute top-1/2 hidden size-11 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-brand shadow-pop hover:bg-white sm:grid",
+            d === "prev" ? "left-4" : "right-4",
+          )}
+        >
+          {d === "prev" ? <ChevronLeft className="size-5" /> : <ChevronRight className="size-5" />}
+        </button>
+      ))}
     </section>
   );
 }

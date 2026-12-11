@@ -29,15 +29,15 @@ export function LineItem({ l, index, withNote }: { l: CartLine; index?: number; 
           {index !== undefined && <span className="type-label pt-1 text-steel">{String(index + 1).padStart(2, "0")}</span>}
           <div>
             {href ? (
-              <Link href={href} className="font-semibold hover:text-signal">
+              <Link href={href} className="font-semibold hover:text-brand">
                 {l.name}
               </Link>
             ) : (
               <p className="font-semibold">{l.name}</p>
             )}
             {Object.keys(l.options).length > 0 && <p className="mt-1 text-sm text-muted">{optionsText(l.options, l.slug)}</p>}
-            {l.kind === "service" && <p className="type-label mt-2 text-[0.625rem] text-signal">Serviciu firme</p>}
-            {l.kind === "custom" && <p className="type-label mt-2 text-[0.625rem] text-signal">Nu e pe site · scris de dvs.</p>}
+            {l.kind === "service" && <p className="type-label mt-2 text-[0.625rem] text-brand">Serviciu firme</p>}
+            {l.kind === "custom" && <p className="type-label mt-2 text-[0.625rem] text-brand">Nu e pe site · scris de dvs.</p>}
             {miss.length > 0 && href && (
               <p className="mt-2 text-sm text-oxide">
                 Lipsește: {miss.join(", ")}.{" "}
@@ -69,7 +69,7 @@ export function LineItem({ l, index, withNote }: { l: CartLine; index?: number; 
             onChange={(e) => update(l.key, { note: e.target.value })}
             placeholder="ex. tăiat la 2,70 m, tratat, livrare separată"
             aria-label={`Mențiune pentru ${l.name}`}
-            className={cn("border-b border-line bg-transparent py-2 text-sm outline-none placeholder:text-steel focus:border-signal", index !== undefined && "ml-10")}
+            className={cn("border-b border-line bg-transparent py-2 text-sm outline-none placeholder:text-steel focus:border-brand", index !== undefined && "ml-10")}
           />
         ) : (
           <button type="button" onClick={() => setNoteOpen(true)} className={cn("w-fit text-sm font-semibold text-muted hover:text-fg", index !== undefined && "ml-10")}>
@@ -104,12 +104,12 @@ export function AddCustom() {
   if (!open)
     return (
       <button type="button" onClick={() => setOpen(true)} className="flex min-h-12 w-full items-center gap-2 border-b border-line text-sm font-semibold uppercase text-muted hover:text-fg">
-        <Plus className="size-4 text-signal" /> Adaug un produs care nu e pe site
+        <Plus className="size-4 text-brand" /> Adaug un produs care nu e pe site
       </button>
     );
 
   return (
-    <form onSubmit={submit} className="grid gap-5 border-b border-line bg-asphalt-2 p-5">
+    <form onSubmit={submit} className="grid gap-5 border-b border-line bg-surface-2 p-5">
       <label className="field">
         <span className="type-label text-muted">Ce produs? *</span>
         <input value={name} onChange={(e) => setName(e.target.value)} placeholder="ex. cuie 90 mm, folie anticondens, țiglă metalică" autoFocus maxLength={140} />

@@ -42,9 +42,9 @@ function PackCard({ pack }: { pack: Pack }) {
   });
 
   return (
-    <article id={pack.id} className="flex scroll-mt-[calc(var(--header-h)+24px)] flex-col border border-line bg-asphalt">
+    <article id={pack.id} className="card flex scroll-mt-[calc(var(--header-h)+24px)] flex-col overflow-hidden">
       <div className="grid gap-2 border-b border-line p-5">
-        <h3 className="type-h3 uppercase">{pack.name}</h3>
+        <h3 className="type-h3">{pack.name}</h3>
         <p className="text-muted">{pack.short}</p>
       </div>
       <div className="grid gap-3 border-b border-line p-5">
@@ -54,7 +54,7 @@ function PackCard({ pack }: { pack: Pack }) {
           <span className="font-medium">{pack.base.unit}</span>
         </div>
         <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm">
-          <input type="checkbox" checked={waste} onChange={(e) => setWaste(e.target.checked)} className="size-5 accent-[var(--signal)]" />
+          <input type="checkbox" checked={waste} onChange={(e) => setWaste(e.target.checked)} className="size-5 accent-[var(--brand)]" />
           Adaugă 10% pentru tăieturi și pierderi
         </label>
       </div>

@@ -49,7 +49,7 @@ export function Configurator({ item }: { item: Product | Service }) {
           <fieldset key={o.key} className="grid gap-3">
             <legend className="mb-3 flex w-full items-baseline justify-between gap-3">
               <span className="type-label flex gap-2 text-muted">
-                <span className={chosen ? "text-signal" : "text-steel"}>{chosen ? <Check className="inline size-3.5" /> : pad2(i + 1)}</span>
+                <span className={chosen ? "text-brand" : "text-steel"}>{chosen ? <Check className="inline size-3.5" /> : pad2(i + 1)}</span>
                 {o.label}
               </span>
               {chosen && <span className="text-sm font-semibold">{chosen}</span>}
@@ -68,7 +68,7 @@ export function Configurator({ item }: { item: Product | Service }) {
       {!isService && (
         <div className="grid gap-3">
           <p className="type-label flex gap-2 text-muted">
-            <span className={qtyOk ? "text-signal" : "text-steel"}>{qtyOk ? <Check className="inline size-3.5" /> : pad2(steps)}</span>
+            <span className={qtyOk ? "text-brand" : "text-steel"}>{qtyOk ? <Check className="inline size-3.5" /> : pad2(steps)}</span>
             Cantitate
           </p>
           <div className="flex flex-wrap items-center gap-3">
@@ -116,7 +116,7 @@ export function Configurator({ item }: { item: Product | Service }) {
             </>
           ) : (
             <>
-              Mai alegeți: <span className="font-semibold text-signal">{missing.join(", ")}</span>
+              Mai alegeți: <span className="font-semibold text-brand">{missing.join(", ")}</span>
             </>
           )}
         </p>
@@ -135,8 +135,8 @@ export function Configurator({ item }: { item: Product | Service }) {
         )}
         <p className="text-sm text-muted">
           Nu știți ce dimensiune vă trebuie?{" "}
-          <a href={site.phone.href} className="inline-flex items-center gap-1.5 font-semibold text-fg hover:text-signal">
-            <Phone className="size-4 text-signal" />
+          <a href={site.phone.href} className="inline-flex items-center gap-1.5 font-semibold text-fg hover:text-brand">
+            <Phone className="size-4 text-brand" />
             <span className="tabular">{site.phone.label}</span>
           </a>
         </p>

@@ -105,7 +105,7 @@ export function Checkout() {
     }
   };
 
-  const top = "container-x pt-[calc(var(--header-h)+40px)] pb-[var(--section-y)] lg:pt-[calc(var(--header-h)+72px)]";
+  const top = "container-x pt-5 pb-[var(--section-y)] lg:pt-8";
 
   if (!ready) return <div className={top} aria-busy="true" />;
 
@@ -114,7 +114,7 @@ export function Checkout() {
     return (
       <div className={top}>
         <div className="grid max-w-3xl gap-8">
-          <span className="grid size-14 place-items-center bg-signal text-asphalt">
+          <span className="grid size-14 place-items-center bg-brand text-surface">
             <Check className="size-7" />
           </span>
           <p className="type-label text-muted">Cerere {sent.ref}</p>
@@ -148,10 +148,10 @@ export function Checkout() {
   return (
     <div className={top}>
       <p className="type-label text-muted">Lista de cerere</p>
-      <h1 className="type-display mt-6">Verificați și trimiteți.</h1>
+      <h1 className="type-display mt-2">Verificați și trimiteți.</h1>
 
       {shared.length > 0 && (
-        <div className="mt-10 flex flex-col gap-4 border border-signal bg-signal/10 p-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col gap-4 border border-brand bg-brand/10 p-5 sm:flex-row sm:items-center sm:justify-between">
           <p>
             Ați primit o listă cu <strong>{shared.length}</strong> {shared.length === 1 ? "poziție" : "poziții"}.
           </p>
@@ -173,7 +173,7 @@ export function Checkout() {
         <section aria-labelledby="lista" className="lg:col-span-7">
           <div className="flex flex-wrap items-center justify-between gap-x-6 border-b border-line-strong pb-4">
             <h2 id="lista" className="type-label">
-              <span className="text-signal">01</span> · {lines.length} {lines.length === 1 ? "poziție" : "poziții"}
+              <span className="text-brand">01</span> · {lines.length} {lines.length === 1 ? "poziție" : "poziții"}
               {vol > 0 && <span className="tabular text-muted"> · ≈ {fmtNum(vol)} mc lemn</span>}
             </h2>
             {lines.length > 0 && (
@@ -211,7 +211,7 @@ export function Checkout() {
             <details className="group mt-16">
               <summary className="type-label flex min-h-11 cursor-pointer list-none items-center justify-between border-b border-line-strong pb-4 text-muted">
                 Cererile dumneavoastră anterioare ({orders.length})
-                <span className="text-signal group-open:rotate-45">+</span>
+                <span className="text-brand group-open:rotate-45">+</span>
               </summary>
               <ul>
                 {orders.map((o) => (
@@ -240,9 +240,9 @@ export function Checkout() {
 
         {/* ───────── date client: doar ce trebuie pentru ofertă ───────── */}
         <section aria-labelledby="date" className="lg:col-span-5">
-          <form onSubmit={submit} noValidate className="grid gap-7 border border-line bg-asphalt-2 p-6 lg:sticky lg:top-[calc(var(--header-h)+24px)] lg:p-8">
+          <form onSubmit={submit} noValidate className="card grid gap-7 p-6 lg:sticky lg:top-[calc(var(--header-h)+24px)] lg:p-8">
             <h2 id="date" className="type-label">
-              <span className="text-signal">02</span> · Cui trimitem oferta
+              <span className="text-brand">02</span> · Cui trimitem oferta
             </h2>
 
             <Toggle
@@ -291,7 +291,7 @@ export function Checkout() {
             <details className="group border-t border-line pt-5" open={!!(c.project || c.date || c.payment || c.notes)}>
               <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between text-sm font-semibold uppercase text-muted hover:text-fg">
                 Detalii opționale: șantier, dată, plată
-                <span className="text-signal group-open:rotate-45">+</span>
+                <span className="text-brand group-open:rotate-45">+</span>
               </summary>
               <div className="mt-5 grid gap-7">
                 <Field label="Șantier / proiect" hint="Ex. „Casa Ionescu, Otopeni”. Vă ajută să regăsiți cererea.">
@@ -331,7 +331,7 @@ export function Checkout() {
                 {preview ? "Ascunde mesajul" : "Vezi mesajul înainte"}
               </button>
               {preview && (
-                <pre className={cn("max-h-80 overflow-auto border border-line bg-asphalt p-4 font-mono text-xs leading-relaxed whitespace-pre-wrap text-paper/85")} data-lenis-prevent>
+                <pre className={cn("max-h-80 overflow-auto border border-line bg-surface p-4 font-mono text-xs leading-relaxed whitespace-pre-wrap text-ink/85")} data-lenis-prevent>
                   {orderMessage(`${site.orderPrefix}-…`, lines, c)}
                 </pre>
               )}

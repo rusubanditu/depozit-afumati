@@ -47,7 +47,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <CartProvider>
-          <a href="#continut" className="fixed top-2 left-2 z-[100] -translate-y-24 bg-signal px-4 py-3 font-semibold text-asphalt focus:translate-y-0">
+          <a href="#continut" className="fixed top-2 left-2 z-[100] -translate-y-24 bg-brand px-4 py-3 font-semibold text-surface focus:translate-y-0">
             Sari la conținut
           </a>
           <Header />

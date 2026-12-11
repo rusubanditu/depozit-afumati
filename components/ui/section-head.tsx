@@ -1,36 +1,39 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
+import { ChevronRight } from "./icons";
 import { cn } from "@/lib/utils";
 
-/** Swiss section head: index number and label in the left column, heading and short intro on the grid to the right. */
+/**
+ * Store section head: title on the left, optional "see all" link on the right, short intro under it.
+ * `index` and `label` are kept for older call sites; the label shows as a small kicker.
+ */
 export function SectionHead({
-  index,
   label,
   title,
   aside,
+  more,
   className,
 }: {
-  index: string;
-  label: string;
+  index?: string;
+  label?: string;
   title: ReactNode;
   aside?: ReactNode;
+  more?: { href: string; label: string };
   className?: string;
 }) {
   return (
-    <div className={cn("grid gap-6 border-t border-line pt-6 lg:grid-cols-12 lg:gap-10 lg:pt-8", className)}>
-      <p className="type-label flex gap-3 text-muted lg:col-span-3" data-fade>
-        <span className="text-signal">{index}</span>
-        {label}
-      </p>
-      <div className="grid gap-6 lg:col-span-9">
-        <h2 className="type-h2 max-w-[18ch]" data-split>
-          {title}
-        </h2>
-        {aside && (
-          <p className="type-lead max-w-[52ch] text-muted" data-fade data-delay="0.15">
-            {aside}
-          </p>
+    <div className={cn("grid gap-1.5", className)}>
+      {label && <p className="type-label text-brand">{label}</p>}
+      <div className="flex items-end justify-between gap-4">
+        <h2 className="type-h2">{title}</h2>
+        {more && (
+          <Link href={more.href} className="flex shrink-0 items-center gap-0.5 text-sm font-bold text-brand hover:underline">
+            {more.label}
+            <ChevronRight className="size-4" />
+          </Link>
         )}
       </div>
+      {aside && <p className="max-w-[70ch] text-[0.95rem] text-muted">{aside}</p>}
     </div>
   );
 }

@@ -43,7 +43,7 @@ export function CartDrawer() {
         role="status"
         aria-live="polite"
         className={cn(
-          "fixed left-1/2 z-[70] flex -translate-x-1/2 items-center gap-3 bg-paper px-4 py-3 text-sm font-semibold text-asphalt shadow-2xl transition-all duration-300",
+          "fixed left-1/2 z-[70] flex -translate-x-1/2 items-center gap-3 bg-ink px-4 py-3 text-sm font-semibold text-surface shadow-2xl transition-all duration-300",
           "bottom-20 lg:bottom-8",
           toast ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0",
         )}
@@ -67,16 +67,16 @@ export function CartDrawer() {
         inert={!open}
         data-lenis-prevent
         className={cn(
-          "fixed inset-y-0 right-0 z-[66] flex w-full max-w-[480px] flex-col border-l border-line bg-asphalt-2 transition-transform duration-500 ease-slide",
+          "fixed inset-y-0 right-0 z-[66] flex w-full max-w-[480px] flex-col border-l border-line bg-surface shadow-pop transition-transform duration-500 ease-slide",
           open ? "translate-x-0" : "translate-x-full",
         )}
       >
-        <div className="flex h-[var(--header-h)] shrink-0 items-center justify-between border-b border-line px-5">
+        <div className="flex h-14 shrink-0 items-center justify-between border-b border-line px-5">
           <p className="type-label">
-            <span className="text-signal">Listă</span> · {lines.length} {lines.length === 1 ? "poziție" : "poziții"}
+            <span className="text-brand">Listă</span> · {lines.length} {lines.length === 1 ? "poziție" : "poziții"}
           </p>
           <button ref={closeRef} type="button" onClick={() => setOpen(false)} className="flex min-h-11 items-center gap-2 text-sm font-semibold uppercase">
-            Închide <Close className="size-5 text-signal" />
+            Închide <Close className="size-5 text-brand" />
           </button>
         </div>
 

@@ -41,12 +41,12 @@ export default function FirmePage() {
           label="Firme & logistică"
           title={
             <>
-              Curtea noastră, <span className="text-signal">depozitul vostru.</span>
+              Curtea noastră, <span className="text-brand">depozitul vostru.</span>
             </>
           }
           lead="Avem teren în aer liber, împrejmuit, chiar la ieșirea din București. Îl punem la dispoziția firmelor de construcții, furnizorilor și transportatorilor."
         >
-          <div className="mt-10 flex flex-col gap-3 sm:flex-row" data-fade="load" data-delay="0.3">
+          <div className="mt-5 flex flex-col gap-3 sm:flex-row">
             <Btn href="#servicii">Vezi serviciile</Btn>
             <Btn href={site.phone.href} variant="ghost" icon={<Phone />}>
               Sună: {site.phone.label}
@@ -62,12 +62,12 @@ export default function FirmePage() {
             src="/images/firme/platforma.jpg"
             code="IMG-F01"
             ratio="21 / 9"
-            parallax
+            className="rounded-[var(--radius)]"
           />
-          <div className="mt-px grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-4" data-build>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" data-build>
             {why.map(([t, b]) => (
-              <div key={t} className="grid content-start gap-3 bg-asphalt p-6">
-                <h3 className="type-label text-signal">{t}</h3>
+              <div key={t} className="card grid content-start gap-2 p-5">
+                <h3 className="type-label text-brand">{t}</h3>
                 <p className="text-muted">{b}</p>
               </div>
             ))}
@@ -76,7 +76,7 @@ export default function FirmePage() {
       </Reveal>
 
       {/* ce se potrivește */}
-      <Reveal className="section-y bg-asphalt-2">
+      <Reveal className="section-y">
         <div className="container-x">
           <SectionHead
             index="01"
@@ -84,19 +84,19 @@ export default function FirmePage() {
             title="E teren deschis, nu hală."
             aside="Spunem de la început ce putem ține și ce nu. Marfa potrivită pentru curte o depozitați aici la o fracțiune din prețul unui spațiu închis."
           />
-          <div className="mt-16 grid gap-6 lg:mt-24 lg:grid-cols-2">
-            <div className="border border-line bg-asphalt p-6 lg:p-8" data-fade>
-              <p className="type-label text-signal">Se potrivește</p>
+          <div className="mt-6 grid gap-4 lg:grid-cols-2">
+            <div className="card p-6 lg:p-8" data-fade>
+              <p className="type-label text-brand">Se potrivește</p>
               <ul className="mt-6 grid gap-4">
                 {yes.map((t) => (
                   <li key={t} className="flex gap-3">
-                    <Check className="mt-0.5 size-5 shrink-0 text-signal" />
+                    <Check className="mt-0.5 size-5 shrink-0 text-brand" />
                     {t}
                   </li>
                 ))}
               </ul>
             </div>
-            <div className="border border-line p-6 lg:p-8" data-fade data-delay="0.1">
+            <div className="card p-6 lg:p-8" data-fade data-delay="0.1">
               <p className="type-label text-muted">Nu se potrivește</p>
               <ul className="mt-6 grid gap-4 text-muted">
                 {no.map((t) => (
@@ -115,16 +115,16 @@ export default function FirmePage() {
       </Reveal>
 
       {/* servicii */}
-      <section id="servicii" className="section-y scroll-mt-[var(--header-h)]">
+      <section id="servicii" className="section-y scroll-mt-[var(--header-h)] bg-surface">
         <div className="container-x">
           <Reveal as="div">
             <SectionHead index="02" label="Servicii" title="Alegeți ce vă trebuie." aside="Alegeți variantele fiecărui serviciu: intră în aceeași listă cu materialele și pleacă într-un singur mesaj." />
           </Reveal>
-          <div className="mt-16 grid gap-20 lg:mt-24 lg:gap-28">
+          <div className="mt-6 grid gap-6">
             {services.map((s) => (
-              <Reveal key={s.slug} as="article" id={s.slug} className="grid scroll-mt-[calc(var(--header-h)+24px)] gap-10 border-t border-line-strong pt-8 lg:grid-cols-12 lg:gap-10">
+              <Reveal key={s.slug} as="article" id={s.slug} className="grid scroll-mt-[calc(var(--header-h)+24px)] card gap-6 p-5 lg:grid-cols-12 lg:p-8 lg:gap-10">
                 <div className="grid content-start gap-6 lg:col-span-6">
-                  <p className="type-label text-signal">{s.code}</p>
+                  <p className="type-label text-brand">{s.code}</p>
                   <h3 className="type-h2 !text-[clamp(1.75rem,1.2rem+2vw,3rem)]" data-split>
                     {s.name}
                   </h3>
@@ -133,20 +133,20 @@ export default function FirmePage() {
                   </p>
                   <Placeholder shot={s.shot} src={serviceImage(s.slug)} code={`IMG-${s.code}`} ratio="16 / 10" />
                   {s.body.map((t, i) => (
-                    <p key={i} className="max-w-[60ch] text-paper/85">
+                    <p key={i} className="max-w-[60ch] text-ink/85">
                       {t}
                     </p>
                   ))}
                   <ul className="grid gap-2 border-t border-line pt-6">
                     {s.fits.map((f) => (
                       <li key={f} className="flex gap-3 text-muted">
-                        <Check className="mt-1 size-4 shrink-0 text-signal" /> {f}
+                        <Check className="mt-1 size-4 shrink-0 text-brand" /> {f}
                       </li>
                     ))}
                   </ul>
                 </div>
                 <div className="lg:col-span-5 lg:col-start-8">
-                  <div className="border border-line bg-asphalt-2 p-6 lg:sticky lg:top-[calc(var(--header-h)+24px)] lg:p-8">
+                  <div className="rounded-lg bg-surface-2 p-5 lg:sticky lg:top-[calc(var(--header-h)+24px)] lg:p-8">
                     <p className="type-label mb-8 text-muted">Ce vă trebuie</p>
                     <Configurator item={s} />
                   </div>

@@ -53,14 +53,14 @@ export function Placeholder({
 
   return (
     <figure
-      className={cn("relative overflow-hidden bg-asphalt-2", className)}
+      className={cn("relative overflow-hidden bg-surface-2", className)}
       style={{ aspectRatio: ratio }}
       {...(shutter ? { "data-shutter": shutter === "load" ? "load" : "" } : {})}
       {...(parallax ? { "data-parallax": "" } : {})}
       {...rest}
     >
       <div data-parallax-inner className="absolute -inset-[10%]">
-        <div data-shutter-inner className="absolute inset-0 bg-asphalt-2">
+        <div data-shutter-inner className="absolute inset-0 bg-surface-2">
           {showPhoto && (
             <Image
               ref={img}
@@ -88,7 +88,7 @@ export function Placeholder({
       {shutter && (
         <div aria-hidden="true" className="absolute inset-0 z-[3] grid grid-rows-5">
           {Array.from({ length: 5 }, (_, i) => (
-            <span key={i} data-slat className="hidden origin-top bg-asphalt [.js-motion_&]:block" />
+            <span key={i} data-slat className="hidden origin-top bg-surface [.js-motion_&]:block" />
           ))}
         </div>
       )}

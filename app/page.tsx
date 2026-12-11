@@ -1,197 +1,226 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Hero } from "@/components/home/hero";
-import { Reveal } from "@/components/motion/reveal";
+import { CategoryTabs } from "@/components/home/category-tabs";
 import { SectionHead } from "@/components/ui/section-head";
-import { Placeholder } from "@/components/ui/placeholder";
+import { Rail } from "@/components/ui/rail";
 import { Btn } from "@/components/ui/button";
-import { Arrow, Cart, Phone, Pin } from "@/components/ui/icons";
+import { Building, Cart, ChevronRight, Clock, Phone, Pin, Ruler, Truck } from "@/components/ui/icons";
 import { ProductCard } from "@/components/shop/product-card";
-import { categories, packs, products, services } from "@/content/catalog";
+import { categories, categoryImage, packs, products, productsIn, serviceImage, services, usedDestinations } from "@/content/catalog";
 import { mapsEmbed, mapsLink, site } from "@/content/site";
 
 const steps = [
-  ["Alegeți", "Produsul, apoi fiecare dimensiune (secțiune, lungime, grosime) și cantitatea. Fără ele, produsul nu intră în listă."],
-  ["Adunați", "Toate pozițiile într-o singură listă, cu echivalentul în mc sau mp. Ce nu e pe site adăugați scris de mână."],
-  ["Trimiteți", "Nume, telefon, adresă. Mesajul de WhatsApp se scrie singur, cu fiecare dimensiune și cantitate."],
-  ["Confirmăm", "Revenim cu prețul final, discountul de cantitate și ora de livrare. Nu știți ce vă trebuie? Sunați."],
+  ["Alegeți", "Produsul, apoi fiecare dimensiune și cantitatea."],
+  ["Adunați", "Toate pozițiile într-o singură listă, cu echivalentul în mc sau mp."],
+  ["Trimiteți", "Nume, telefon, adresă. Mesajul de WhatsApp se scrie singur."],
+  ["Confirmăm", "Revenim cu prețul final, discountul de cantitate și ora de livrare."],
+] as const;
+
+/** Two wide shortcut tiles under the slider, like a store's catalogue / inspiration tiles. */
+const tiles = [
+  { href: "/pachete", icon: Ruler, title: "Pachete calculate", body: "Spuneți suprafața: calculăm lemnul pentru acoperiș, planșeu, terasă sau gard." },
+  { href: "/livrare", icon: Truck, title: "Livrare pe șantier", body: `Comenzile confirmate până la ${site.sameDayCutoff} pot pleca în aceeași zi.` },
+  { href: "/firme", icon: Building, title: "Pentru firme", body: "Depozitare, transbordare, parcare utilaje și stoc rezervat pe etape." },
 ] as const;
 
 export default function Home() {
   const featured = products.filter((p) => p.featured);
   return (
-    <main id="continut">
+    <main id="continut" className="container-x grid gap-8 pt-4 lg:gap-12 lg:pt-6">
       <Hero />
 
-      {/* 01 — categorii */}
-      <Reveal className="section-y">
-        <div className="container-x">
-          <SectionHead
-            index="01"
-            label="Produse"
-            title="Tot lemnul pentru casă, din stoc."
-            aside="Peste 15 sortimente cu dimensiuni standard, plus debitare la cotă. Prețuri de depozit, cu reducere la cantitate."
-          />
-          <ul className="mt-16 border-t border-line-strong lg:mt-24" data-build>
-            {categories.map((c) => (
-              <li key={c.id} className="border-b border-line">
-                <Link href={`/produse?categorie=${c.id}`} className="group grid gap-3 py-8 lg:grid-cols-12 lg:gap-10 lg:py-10">
-                  <span className="type-label text-signal lg:col-span-3">{c.code}</span>
-                  <h3 className="type-h3 uppercase lg:col-span-4">{c.title}</h3>
-                  <p className="flex items-start justify-between gap-6 text-muted lg:col-span-5">
-                    <span className="max-w-[52ch]">{c.body}</span>
-                    <Arrow className="mt-1 size-5 shrink-0 text-steel transition-all group-hover:translate-x-1 group-hover:text-signal" />
-                  </p>
+      {/* shortcut tiles */}
+      <ul className="grid gap-3 md:grid-cols-3 lg:gap-4">
+        {tiles.map(({ href, icon: Icon, title, body }) => (
+          <li key={href}>
+            <Link href={href} className="card group flex h-full items-center gap-4 p-4 transition-shadow hover:shadow-pop lg:p-5">
+              <span className="grid size-14 shrink-0 place-items-center rounded-xl bg-brand/10 text-brand">
+                <Icon className="size-7" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="flex items-center gap-1 font-bold group-hover:text-brand">
+                  {title}
+                  <ChevronRight className="size-4 text-cta" />
+                </span>
+                <span className="mt-0.5 block text-sm text-muted">{body}</span>
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+
+      {/* categories grid */}
+      <section aria-labelledby="categorii" className="grid gap-4">
+        <SectionHead title={<span id="categorii">Categorii</span>} more={{ href: "/produse", label: "Toate produsele" }} />
+        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6 lg:gap-4">
+          {categories.map((c) => (
+            <li key={c.id}>
+              <Link href={`/produse?categorie=${c.id}`} className="card group flex h-full flex-col p-3 transition-shadow hover:shadow-pop lg:p-4">
+                <span className="relative aspect-square overflow-hidden rounded-lg bg-surface-3">
+                  <Image src={categoryImage(c.id)} alt="" fill sizes="(min-width: 1024px) 16vw, 45vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
+                </span>
+                <span className="mt-3 flex items-start justify-between gap-1 text-[0.95rem] leading-snug font-bold group-hover:text-brand">
+                  {c.title}
+                  <ChevronRight className="mt-0.5 size-4 shrink-0 text-cta" />
+                </span>
+                <span className="text-xs text-muted">{productsIn(c.id).length} produse</span>
+              </Link>
+            </li>
+          ))}
+          <li>
+            <Link href="/produse" className="group flex h-full flex-col items-center justify-center gap-3 rounded-[var(--radius)] bg-brand p-4 text-center text-white shadow-card hover:bg-brand-deep">
+              <span className="grid size-14 place-items-center rounded-full bg-white/15">
+                <ChevronRight className="size-7" />
+              </span>
+              <span className="font-bold">Toate produsele</span>
+              <span className="text-xs text-white/75">{products.length} produse în catalog</span>
+            </Link>
+          </li>
+        </ul>
+      </section>
+
+      {/* best sellers */}
+      <section aria-labelledby="cerute" className="grid gap-4">
+        <SectionHead title={<span id="cerute">Cele mai cerute</span>} aside="Ce pleacă zilnic din curte. Alegeți dimensiunile pe pagina produsului." more={{ href: "/produse", label: "Vezi toate" }} />
+        <Rail label="Cele mai cerute">
+          {featured.map((p, i) => (
+            <ProductCard key={p.slug} p={p} index={i} className="w-full" />
+          ))}
+        </Rail>
+      </section>
+
+      {/* shop by job */}
+      <section aria-labelledby="lucrari" className="grid gap-4">
+        <SectionHead title={<span id="lucrari">Cumpără după lucrare</span>} aside="Ce construiți? Vedeți tot ce trebuie pentru lucrarea respectivă." />
+        <ul className="no-scrollbar -mx-[var(--gutter)] flex gap-4 overflow-x-auto px-[var(--gutter)] pb-1 lg:mx-0 lg:grid lg:grid-cols-10 lg:px-0">
+          {usedDestinations.map((d) => (
+            <li key={d.id} className="w-[88px] shrink-0 lg:w-auto">
+              <Link href={`/produse?lucrare=${d.id}`} className="group grid justify-items-center gap-2 text-center">
+                <span className="relative size-[84px] overflow-hidden rounded-full border-4 border-surface bg-surface-3 shadow-card transition-shadow group-hover:shadow-pop lg:size-24">
+                  <Image src={d.image} alt="" fill sizes="96px" className="object-cover" />
+                </span>
+                <span className="text-sm leading-tight font-semibold group-hover:text-brand">{d.label}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* recommendations by category */}
+      <section aria-labelledby="recomandari" className="grid gap-4">
+        <SectionHead title={<span id="recomandari">Recomandări pe categorii</span>} />
+        <CategoryTabs />
+      </section>
+
+      {/* packs */}
+      <section id="pachete" aria-labelledby="pachete-t" className="grid scroll-mt-[calc(var(--header-h)+16px)] gap-4">
+        <SectionHead
+          title={<span id="pachete-t">Necesarul, calculat dinainte</span>}
+          aside="Spuneți-ne suprafața acoperișului sau lungimea gardului: calculăm lista de lemn, o ajustați și o trimiteți."
+          more={{ href: "/pachete", label: "Toate pachetele" }}
+        />
+        <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
+          {packs.map((p) => (
+            <li key={p.id}>
+              <Link href={`/pachete#${p.id}`} className="card group flex h-full flex-col gap-2 border-t-4 border-cta p-4 transition-shadow hover:shadow-pop lg:p-5">
+                <span className="text-[0.7rem] font-bold tracking-wide text-cta-deep uppercase">{p.base.label}</span>
+                <span className="font-bold group-hover:text-brand lg:text-lg">{p.name}</span>
+                <span className="hidden text-sm text-muted sm:block">{p.short}</span>
+                <span className="mt-auto flex items-center gap-1 pt-2 text-sm font-bold text-brand">
+                  Calculează <ChevronRight className="size-4" />
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* companies banner */}
+      <section aria-labelledby="firme" className="card grid overflow-hidden lg:grid-cols-2">
+        <div className="relative aspect-[16/9] lg:aspect-auto">
+          <Image src="/images/firme/teren-aerian.jpg" alt="Vedere aeriană a terenului depozitului" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+        </div>
+        <div className="grid content-center gap-4 p-5 lg:p-10">
+          <p className="type-label text-brand">Firme & logistică</p>
+          <h2 id="firme" className="type-h2">
+            Teren în aer liber, la poarta Bucureștiului
+          </h2>
+          <p className="text-muted">Pe lângă materiale, punem la dispoziție curtea: depozitare, transbordare, parcare utilaje și stoc rezervat pe etape.</p>
+          <ul className="grid grid-cols-2 gap-2">
+            {services.slice(0, 4).map((s) => (
+              <li key={s.slug}>
+                <Link href={`/firme#${s.slug}`} className="flex items-center gap-2 rounded-lg border border-line p-2 text-sm font-semibold hover:border-brand hover:text-brand">
+                  <span className="relative size-10 shrink-0 overflow-hidden rounded-md bg-surface-3">
+                    <Image src={serviceImage(s.slug)} alt="" fill sizes="40px" className="object-cover" />
+                  </span>
+                  <span className="leading-tight">{s.name}</span>
                 </Link>
               </li>
             ))}
           </ul>
+          <Btn href="/firme" variant="blue" className="w-fit">
+            Servicii pentru firme
+          </Btn>
         </div>
-      </Reveal>
+      </section>
 
-      {/* 02 — recomandate */}
-      <Reveal className="section-y bg-asphalt-2">
-        <div className="container-x">
-          <SectionHead index="02" label="Cele mai cerute" title="Ce pleacă zilnic din curte." aside="Alegeți dimensiunile pe pagina produsului. Pentru o întrebare rapidă, sunați direct din card." />
-          <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:mt-24 lg:grid-cols-3" data-build>
-            {featured.map((p, i) => (
-              <ProductCard key={p.slug} p={p} index={i} />
-            ))}
+      {/* how ordering works */}
+      <section aria-labelledby="cum" className="grid gap-4">
+        <SectionHead title={<span id="cum">Cum comandați</span>} aside="Fără cont, fără plată online. Primim lista exactă, cu dimensiuni și cantități, și vă răspundem cu oferta." />
+        <ol className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
+          {steps.map(([t, b], i) => (
+            <li key={t} className="card grid content-start gap-2 p-4 lg:p-5">
+              <span className="grid size-9 place-items-center rounded-full bg-cta font-extrabold text-white">{i + 1}</span>
+              <h3 className="font-bold">{t}</h3>
+              <p className="text-sm text-muted">{b}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* contact */}
+      <section id="contact" aria-labelledby="contact-t" className="card grid scroll-mt-[calc(var(--header-h)+16px)] overflow-hidden lg:grid-cols-12">
+        <div className="grid content-start gap-5 p-5 lg:col-span-5 lg:p-8">
+          <h2 id="contact-t" className="type-h2">
+            Veniți la depozit sau sunați-ne
+          </h2>
+          <a href={mapsLink} target="_blank" rel="noopener" className="group flex gap-3">
+            <Pin className="mt-0.5 size-6 shrink-0 text-brand" />
+            <span>
+              <span className="block font-bold">{site.address.street}</span>
+              <span className="text-sm text-muted">{site.address.city}</span>
+              <span className="mt-1 block text-sm font-bold text-brand group-hover:underline">Deschide în Maps</span>
+            </span>
+          </a>
+          <a href={site.phone.href} className="flex items-center gap-3">
+            <Phone className="size-6 shrink-0 text-brand" />
+            <span className="tabular text-xl font-extrabold">{site.phone.label}</span>
+          </a>
+          <div className="flex gap-3">
+            <Clock className="mt-0.5 size-6 shrink-0 text-brand" />
+            <dl className="grid flex-1 gap-1 text-sm">
+              {site.hours.map(([d, h]) => (
+                <div key={d} className="flex justify-between gap-6">
+                  <dt className="text-muted">{d}</dt>
+                  <dd className="tabular font-semibold">{h}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
-          <div className="mt-12">
-            <Btn href="/produse" variant="ghost">
-              Toate produsele
+          <div className="grid gap-2 sm:grid-cols-2">
+            <Btn href={site.phone.href} variant="blue" icon={<Phone />}>
+              Sună acum
+            </Btn>
+            <Btn href="/produse" icon={<Cart />}>
+              Fă lista
             </Btn>
           </div>
         </div>
-      </Reveal>
-
-      {/* 03 — cum comanzi */}
-      <Reveal className="section-y">
-        <div className="container-x">
-          <SectionHead index="03" label="Cerere" title="Lista pleacă pe WhatsApp. Gata." aside="Fără cont, fără plată online. Primim lista exactă, cu dimensiuni și cantități, și vă răspundem cu oferta." />
-          <ol className="mt-16 grid gap-px border border-line bg-line sm:grid-cols-2 lg:mt-24 lg:grid-cols-4" data-build>
-            {steps.map(([t, b], i) => (
-              <li key={t} className="grid content-start gap-4 bg-asphalt p-6 lg:p-8">
-                <span className="type-label text-signal">0{i + 1}</span>
-                <h3 className="type-h3 uppercase">{t}</h3>
-                <p className="text-muted">{b}</p>
-              </li>
-            ))}
-          </ol>
+        <div className="min-h-[300px] lg:col-span-7">
+          <iframe title="Harta depozitului" src={mapsEmbed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="h-full min-h-[300px] w-full" />
         </div>
-      </Reveal>
-
-      {/* 04 — pachete: doar intrările; calculatorul e pe /pachete */}
-      <Reveal id="pachete" className="section-y scroll-mt-[var(--header-h)] bg-asphalt-2">
-        <div className="container-x">
-          <SectionHead
-            index="04"
-            label="Pachete"
-            title="Necesarul, calculat dinainte."
-            aside="Spuneți-ne suprafața acoperișului sau lungimea gardului: calculăm lista de lemn, o ajustați și o trimiteți."
-          />
-          <ul className="mt-16 grid gap-px border border-line bg-line sm:grid-cols-2 lg:mt-24 lg:grid-cols-4" data-build>
-            {packs.map((p) => (
-              <li key={p.id}>
-                <Link href={`/pachete#${p.id}`} className="group grid h-full content-start gap-3 bg-asphalt p-6 transition-colors hover:bg-asphalt-3">
-                  <span className="type-label text-signal">{p.base.label}</span>
-                  <h3 className="type-h3 flex items-start justify-between gap-3 uppercase">
-                    {p.name}
-                    <Arrow className="mt-1 size-5 shrink-0 text-steel transition-all group-hover:translate-x-1 group-hover:text-signal" />
-                  </h3>
-                  <p className="text-sm text-muted">{p.short}</p>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </Reveal>
-
-      {/* 05 — firme */}
-      <Reveal className="section-y">
-        <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-5">
-            <p className="type-label flex gap-3 text-muted" data-fade>
-              <span className="text-signal">05</span>Firme & logistică
-            </p>
-            <h2 className="type-h2 mt-6" data-split>
-              Teren în aer liber, la poarta Bucureștiului.
-            </h2>
-            <p className="type-lead mt-6 text-muted" data-fade>
-              Pe lângă materiale, punem la dispoziție curtea: depozitare pentru marfa care stă oricum afară, transbordare, parcare utilaje și stoc rezervat pe etape.
-            </p>
-            <div className="mt-10" data-fade>
-              <Btn href="/firme">Servicii pentru firme</Btn>
-            </div>
-          </div>
-          <div className="grid gap-6 lg:col-span-7">
-            <Placeholder
-              shot="Vedere aeriană a terenului: platformă pietruită, paleți înfoliați, camion la descărcare, DN2 în fundal"
-              src="/images/firme/teren-aerian.jpg"
-              code="IMG-F00"
-              ratio="16 / 9"
-              parallax
-            />
-            <ul className="grid gap-px border border-line bg-line sm:grid-cols-2" data-build>
-              {services.slice(0, 4).map((s) => (
-                <li key={s.slug} className="grid gap-2 bg-asphalt p-5">
-                  <span className="type-label text-[0.6875rem] text-signal">{s.code}</span>
-                  <p className="font-semibold">{s.name}</p>
-                  <p className="text-sm text-muted">{s.short}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </Reveal>
-
-      {/* 06 — contact */}
-      <Reveal id="contact" className="section-y scroll-mt-[var(--header-h)] bg-asphalt-2">
-        <div className="container-x">
-          <SectionHead index="06" label="Contact" title="Veniți la depozit sau scrieți-ne." aside="Materialul se vede pe loc, se încarcă din curte. Pentru întrebări sau comenzi mari, sunați înainte." />
-          <div className="mt-16 grid gap-10 lg:mt-24 lg:grid-cols-12">
-            <div className="grid content-start gap-8 lg:col-span-5">
-              <a href={mapsLink} target="_blank" rel="noopener" className="group flex gap-4">
-                <Pin className="mt-1 size-6 shrink-0 text-signal" />
-                <span>
-                  <span className="type-h3 block">{site.address.street}</span>
-                  <span className="text-muted">{site.address.city}</span>
-                  <span className="link-line mt-2 block w-fit text-sm font-semibold uppercase">Deschide în Maps</span>
-                </span>
-              </a>
-              <a href={site.phone.href} className="flex gap-4">
-                <Phone className="mt-1 size-6 shrink-0 text-signal" />
-                <span className="type-h3 tabular">{site.phone.label}</span>
-              </a>
-              <dl className="grid gap-2 border-t border-line pt-6">
-                {site.hours.map(([d, h]) => (
-                  <div key={d} className="flex justify-between gap-6">
-                    <dt className="text-muted">{d}</dt>
-                    <dd className="tabular font-medium">{h}</dd>
-                  </div>
-                ))}
-              </dl>
-              <div className="grid gap-3 sm:grid-cols-2">
-                <Btn href={site.phone.href} icon={<Phone />}>
-                  Sună
-                </Btn>
-                <Btn href="/produse" variant="ghost" icon={<Cart />}>
-                  Fă lista
-                </Btn>
-              </div>
-            </div>
-            <div className="min-h-[360px] border border-line lg:col-span-7">
-              <iframe
-                title="Harta depozitului"
-                src={mapsEmbed}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                className="h-full min-h-[360px] w-full grayscale invert-[0.92] hue-rotate-180"
-              />
-            </div>
-          </div>
-        </div>
-      </Reveal>
+      </section>
     </main>
   );
 }

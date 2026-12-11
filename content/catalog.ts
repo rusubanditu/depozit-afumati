@@ -641,3 +641,13 @@ export const findService = (slug: string) => services.find((s) => s.slug === slu
 export const findItem = (slug: string) => findProduct(slug) ?? findService(slug);
 export const productImage = (slug: string) => `/images/produse/${slug}.jpg`;
 export const serviceImage = (slug: string) => `/images/firme/${slug}.jpg`;
+
+/** Products in one category, in catalog order. */
+export const productsIn = (id: CategoryId) => products.filter((p) => p.category === id);
+/** Cover photo for a category tile: its first product's photo. */
+export const categoryImage = (id: CategoryId) => productImage(productsIn(id)[0]?.slug ?? "");
+/** Destinations that at least one product is used for, with a representative product photo. */
+export const usedDestinations = (Object.keys(destinations) as Destination[])
+  .map((d) => ({ id: d, label: destinations[d], items: products.filter((p) => p.uses.includes(d)) }))
+  .filter((d) => d.items.length > 0)
+  .map((d) => ({ ...d, image: productImage(d.items[0].slug) }));

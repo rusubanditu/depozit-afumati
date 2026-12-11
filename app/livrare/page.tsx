@@ -42,31 +42,31 @@ export default function LivrarePage() {
         <PageHead label="Livrare" title="Pe șantier, cu mașinile noastre." lead="Cu cât comanda e mai mare, cu atât transportul costă mai puțin. Peste un anumit prag, e gratuit." />
       </Reveal>
       <Reveal className="container-x pb-[var(--section-y)]">
-        <table className="w-full border-t border-line-strong text-left" data-fade>
+        <table className="card w-full overflow-hidden text-left" data-fade>
           <caption className="type-label mb-4 text-left text-muted">Taxă de livrare, după valoarea comenzii</caption>
           <tbody>
             {deliveryTiers.map((t) => (
-              <tr key={t.range} className="border-b border-line">
-                <th scope="row" className="tabular py-5 pr-6 font-medium">
+              <tr key={t.range} className="border-b border-line last:border-0">
+                <th scope="row" className="tabular px-5 py-4 font-medium">
                   {t.range}
                 </th>
-                <td className="py-5 text-right font-semibold text-signal">{t.fee}</td>
+                <td className="px-5 py-4 text-right font-semibold text-brand">{t.fee}</td>
               </tr>
             ))}
           </tbody>
         </table>
         <p className="mt-4 text-sm text-muted">Valori orientative pentru zona apropiată. Pentru distanțe mai mari, costul se calculează după kilometri, greutate și volum.</p>
 
-        <div className="mt-20 grid gap-16">
+        <div className="mt-8 grid gap-4">
           {sections.map(([t, ps], i) => (
-            <section key={t} className="grid gap-6 border-t border-line pt-6 lg:grid-cols-12 lg:gap-10">
+            <section key={t} className="card grid gap-4 p-5 lg:grid-cols-12 lg:gap-10 lg:p-6">
               <h2 className="type-label flex gap-3 text-muted lg:col-span-3">
-                <span className="text-signal">0{i + 1}</span>
+                <span className="text-brand">0{i + 1}</span>
                 {t}
               </h2>
               <div className="grid gap-4 lg:col-span-9">
                 {ps.map((p) => (
-                  <p key={p} className="max-w-[62ch] text-paper/85">
+                  <p key={p} className="max-w-[62ch] text-ink/85">
                     {p}
                   </p>
                 ))}
